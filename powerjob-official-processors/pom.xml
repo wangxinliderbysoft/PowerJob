@@ -94,8 +94,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
-                <version>${mvn.shade.plugin.version}</version>
-                <configuration>
+                <configuration combine.self="override">
                     <createDependencyReducedPom>false</createDependencyReducedPom>
                     <minimizeJar>true</minimizeJar>
                     <relocations>
@@ -128,6 +127,8 @@
                         <goals>
                             <goal>shade</goal>
                         </goals>
+                        <!-- Keep Boot's default metadata transformers out of this existing shaded artifact. -->
+                        <configuration combine.self="override"/>
                     </execution>
                 </executions>
             </plugin>

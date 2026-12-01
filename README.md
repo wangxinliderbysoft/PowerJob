@@ -75,13 +75,16 @@ This does not make the Java 25 PowerJob artifacts loadable by older JVMs.
 
 ## Database and deployment compatibility
 
-| Database | JDBC driver retained | Database validation |
+JDBC and MongoDB driver versions are managed by Spring Boot 4.1.2.
+
+| Database | Driver (Spring Boot managed) | Database validation |
 |---|---|---|
-| MySQL | Connector/J 8.0.33 | MySQL 8.4: legacy schema, identity IDs, large text and transaction routing |
-| PostgreSQL | 42.6.0 | PostgreSQL 18: legacy schema, shared `native` sequence, text LOBs and transaction routing |
-| Oracle | ojdbc8 19.7.0.0 | Real-database validation still required |
-| SQL Server | 7.4.1.jre8 | Driver/runtime and real-database validation still required |
-| DB2 | 11.5.0.0 | Driver/runtime and real-database validation still required |
+| MySQL | Connector/J 9.7.0 | Validate against the deployed database and legacy schema |
+| PostgreSQL | 42.7.14 | Validate against the deployed database and legacy schema |
+| Oracle | ojdbc8 23.26.3.0.0 | Real-database validation still required |
+| SQL Server | 13.4.0.jre11 | Driver/runtime and real-database validation still required |
+| DB2 | jcc 12.1.5.0 | Driver/runtime and real-database validation still required |
+| MongoDB (GridFS storage) | mongodb-driver-sync 5.8.1 | Real-database validation still required |
 
 No schema migration is included. Native sequence allocation remains 1, table prefixes and names are
 preserved, and MySQL LOB columns retain their existing `longtext` capacity. Both configured PostgreSQL

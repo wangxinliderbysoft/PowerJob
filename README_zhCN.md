@@ -69,13 +69,16 @@ bash .github/scripts/verify-java21.sh
 
 ## 数据库与部署兼容性
 
-| 数据库 | 保留的 JDBC 驱动 | 数据库验证 |
+JDBC 与 MongoDB 驱动版本由 Spring Boot 4.1.2 统一管理。
+
+| 数据库 | 驱动（Spring Boot 管理） | 数据库验证 |
 |---|---|---|
-| MySQL | Connector/J 8.0.33 | MySQL 8.4：旧表结构、自增 ID、大文本和事务路由 |
-| PostgreSQL | 42.6.0 | PostgreSQL 18：旧表结构、共享 `native` 序列、文本 LOB 和事务路由 |
-| Oracle | ojdbc8 19.7.0.0 | 仍需真实数据库验证 |
-| SQL Server | 7.4.1.jre8 | 仍需驱动运行时和真实数据库验证 |
-| DB2 | 11.5.0.0 | 仍需驱动运行时和真实数据库验证 |
+| MySQL | Connector/J 9.7.0 | 需要针对实际数据库和旧表结构验证 |
+| PostgreSQL | 42.7.14 | 需要针对实际数据库和旧表结构验证 |
+| Oracle | ojdbc8 23.26.3.0.0 | 仍需真实数据库验证 |
+| SQL Server | 13.4.0.jre11 | 仍需驱动运行时和真实数据库验证 |
+| DB2 | jcc 12.1.5.0 | 仍需驱动运行时和真实数据库验证 |
+| MongoDB（GridFS 存储） | mongodb-driver-sync 5.8.1 | 仍需真实数据库验证 |
 
 本次不包含表结构迁移。保留序列步长 1、表前缀和命名规则，MySQL LOB 保留原有 `longtext` 容量。
 两个原有 PostgreSQL 方言类名均保留，使用 Hibernate 社区方言维持原 PostgreSQL 10 时代的 SQL 基线，
