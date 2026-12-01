@@ -70,9 +70,9 @@
         <picocli.version>4.3.2</picocli.version>
         <reflections.version>0.10.2</reflections.version>
         <akka.version>2.6.13</akka.version>
-        <vertx.version>4.3.7</vertx.version>
+        <vertx.version>5.2.3</vertx.version>
         <zip4j.version>2.11.2</zip4j.version>
-        <jgit.version>5.13.2.202306221912-r</jgit.version>
+        <jgit.version>7.8.1.202611041320-r</jgit.version>
         <mvn.invoker.version>3.0.1</mvn.invoker.version>
         <commons.net.version>3.13.0</commons.net.version>
         <dingding.version>1.0.1</dingding.version>
