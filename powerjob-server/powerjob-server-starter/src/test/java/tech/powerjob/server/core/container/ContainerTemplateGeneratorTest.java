@@ -17,7 +17,7 @@ import static org.mockito.Mockito.CALLS_REAL_METHODS;
 import static org.mockito.Mockito.mockStatic;
 
 /**
- * Verifies the downloaded processor project defaults to Java 21 while preserving explicit targets.
+ * Verifies the downloaded processor project defaults to Java 25 while preserving explicit targets.
  */
 class ContainerTemplateGeneratorTest {
 
@@ -32,7 +32,7 @@ class ContainerTemplateGeneratorTest {
             try (ZipFile zip = new ZipFile(template);
                  var pom = zip.getInputStream(zip.getEntry("oms-template-origin/pom.xml"))) {
                 var document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(pom);
-                assertEquals(String.valueOf(javaVersion == null ? 21 : javaVersion),
+                assertEquals(String.valueOf(javaVersion == null ? 25 : javaVersion),
                         document.getElementsByTagName("maven.compiler.release").item(0).getTextContent());
                 assertEquals("upgrade.fixture", document.getElementsByTagName("groupId").item(0).getTextContent());
             }

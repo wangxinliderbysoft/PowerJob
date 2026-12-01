@@ -1,5 +1,5 @@
-# Java 21 JDK (amd64 and arm64), Ubuntu 22.04 LTS
-FROM eclipse-temurin:21-jdk-jammy@sha256:4b1a74fbffbe6b4e7b6f0171a472478282fb463790a51edf10e465d578f22b69
+# Java 25 JDK (amd64 and arm64), Ubuntu 22.04 LTS
+FROM eclipse-temurin:25-jdk-jammy@sha256:43d6f1775a0660b561c1c42edfdf8538a89672a040961acb3730c3ccc53c53de
 # 维护者
 MAINTAINER tengjiqi@gmail.com
 # 下载并安装 maven

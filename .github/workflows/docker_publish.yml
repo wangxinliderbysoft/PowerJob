@@ -14,7 +14,7 @@ jobs:
       - name: Build Maven Project
         uses: actions/setup-java@v4
         with:
-          java-version: '21'
+          java-version: '25'
           distribution: 'temurin'
       - name: Install mvnd 1.0.3
         run: |

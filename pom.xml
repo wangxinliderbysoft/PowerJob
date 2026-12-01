@@ -48,7 +48,7 @@
     </modules>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <maven.compiler.release>${java.version}</maven.compiler.release>
         <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
         <maven-source-plugin.version>3.3.1</maven-source-plugin.version>
@@ -56,12 +56,12 @@
         <maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
         <maven-surefire-plugin.version>3.5.4</maven-surefire-plugin.version>
         <maven-gpg-plugin.version>1.6</maven-gpg-plugin.version>
-        <mvn.shade.plugin.version>3.6.1</mvn.shade.plugin.version>
+        <mvn.shade.plugin.version>3.6.2</mvn.shade.plugin.version>
         <central-publishing-maven-plugin.version>0.8.0</central-publishing-maven-plugin.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <lombok.version>1.18.48</lombok.version>
-        <springboot.version>4.0.9</springboot.version>
+        <springboot.version>4.1.2</springboot.version>
         <!-- Vert.x 4 and the MU transport share the Netty 4.1 API. -->
         <netty.version>4.1.104.Final</netty.version>
         <powerjob.version>5.1.7</powerjob.version>

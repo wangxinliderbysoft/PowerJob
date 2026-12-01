@@ -15,11 +15,11 @@
 
 Refer to [PowerJob Introduction](https://www.yuque.com/powerjob/en/introduce) for detailed information.
 
-# Java 21 / Spring Boot 4
+# Java 25 / Spring Boot 4
 
-All modules now require **JDK 21**. Applications and the worker starter target **Spring Boot 4.0.9**;
+All modules now require **JDK 25**. Applications and the worker starter target **Spring Boot 4.1.2**;
 the starter is not compatible with Boot 2 or 3. Rebuild consumers and dynamic processor projects with
-Java 21. Servlet, WebSocket, persistence and resource-injection integrations now use `jakarta.*`.
+Java 25. Servlet, WebSocket, persistence and resource-injection integrations now use `jakarta.*`.
 The server uses embedded **Tomcat 11**, not Undertow; the independent HTTP/AKKA/MU transports remain available.
 
 PowerJob's Jackson integrations now use Boot-managed **Jackson 3.1.7**, including native MVC conversion.
@@ -53,7 +53,7 @@ Docker and Oracle/SQL Server/DB2 acceptance remains pending.
 
 ## Building and testing
 
-Select JDK 21 in `JAVA_HOME` and put `$JAVA_HOME/bin` on `PATH`, then use **mvnd 1.0.3**:
+Select JDK 25 in `JAVA_HOME` and put `$JAVA_HOME/bin` on `PATH`, then use **mvnd 1.0.3**:
 
 ```bash
 java -version
@@ -69,13 +69,13 @@ The [Java CI workflow](.github/workflows/maven_build.yml) also runs `Persistence
 disposable MySQL and PostgreSQL services. That test accepts only loopback databases named
 `powerjob_upgrade_test`, bootstraps frozen pre-upgrade DDL and validates mappings without schema updates.
 
-Downloaded processor templates now default to Java 21 and Spring 7. Build them with JDK 21;
+Downloaded processor templates now default to Java 25 and Spring 7. Build them with JDK 25;
 explicit older processor bytecode targets remain accepted for compatibility with existing requests.
-This does not make the Java 21 PowerJob artifacts loadable by older JVMs.
+This does not make the Java 25 PowerJob artifacts loadable by older JVMs.
 
 ## Database and deployment compatibility
 
-| Database | JDBC driver retained | Java 21 migration validation |
+| Database | JDBC driver retained | Database validation |
 |---|---|---|
 | MySQL | Connector/J 8.0.33 | MySQL 8.4: legacy schema, identity IDs, large text and transaction routing |
 | PostgreSQL | 42.6.0 | PostgreSQL 18: legacy schema, shared `native` sequence, text LOBs and transaction routing |
@@ -91,11 +91,11 @@ Before rollout, validate a disposable copy of your actual schema with
 `spring.datasource.remote.hibernate.properties.hibernate.hbm2ddl.auto=validate`; never use automatic
 schema updates to conceal an incompatibility.
 
-Application Dockerfiles pin a multi-architecture Temurin 21 JDK image. The agent's `python` command now
+Application Dockerfiles pin a multi-architecture Temurin 25 JDK image. The agent's `python` command now
 runs **Python 3**; Python 2 processors must be ported before using that image. Development GC options use
-Java 21 unified logging. Docker image startup and architecture checks must be run on a Docker-enabled host.
+Java unified logging. Docker image startup and architecture checks must be run on a Docker-enabled host.
 
-Java 8 consumers cannot load these Java 21 artifacts. Frozen Java 8 JSON/Kryo fixtures and separate-JVM
+Java 8 consumers cannot load these Java 25 artifacts. Frozen Java 8 JSON/Kryo fixtures and separate-JVM
 Java 8/Java 21 request/reply checks passed for HTTP, AKKA and MU. The upgraded MU transport also releases
 request-timeout threads on shutdown. These checks do not replace rolling-upgrade tests for your actual
 server-worker topology and processors. Retain the previous artifacts and a database backup; do not assume

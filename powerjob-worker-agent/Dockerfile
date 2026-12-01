@@ -1,5 +1,5 @@
 # 为了便于使用 arthas，agent 也使用 jdk 而不是 jre
-FROM eclipse-temurin:21-jdk-jammy@sha256:4b1a74fbffbe6b4e7b6f0171a472478282fb463790a51edf10e465d578f22b69
+FROM eclipse-temurin:25-jdk-jammy@sha256:43d6f1775a0660b561c1c42edfdf8538a89672a040961acb3730c3ccc53c53de
 MAINTAINER tengjiqi@gmail.com
 
 ENV APP_NAME=powerjob-worker-agent

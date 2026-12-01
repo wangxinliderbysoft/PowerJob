@@ -83,6 +83,10 @@
 
         <!-- worker 移除了 Spring 强依赖，agent 需要使用容器功能必须直接依赖 -->
         <dependency>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+        </dependency>
+        <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-context</artifactId>
             <exclusions>

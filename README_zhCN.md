@@ -13,10 +13,10 @@
 
 PowerJob（原OhMyScheduler）是全新一代分布式调度与计算框架，能让您轻松完成作业的调度与繁杂任务的分布式计算。
 
-# Java 21 / Spring Boot 4
+# Java 25 / Spring Boot 4
 
-所有模块最低要求 **JDK 21**，应用和 Worker Starter 使用 **Spring Boot 4.0.9**。
-Starter 不再兼容 Boot 2/3；接入项目和动态处理器项目需要使用 Java 21 重新构建。
+所有模块最低要求 **JDK 25**，应用和 Worker Starter 使用 **Spring Boot 4.1.2**。
+Starter 不再兼容 Boot 2/3；接入项目和动态处理器项目需要使用 Java 25 重新构建。
 Servlet、WebSocket、持久化和资源注入接口迁移到 `jakarta.*`。
 Server 的嵌入式容器改为 **Tomcat 11**；独立的 HTTP、AKKA、MU 通讯协议均保留。
 
@@ -48,7 +48,7 @@ Docker 和 Oracle/SQL Server/DB2 验收继续保持待完成状态。
 
 ## 构建与测试
 
-将 `JAVA_HOME` 指向 JDK 21，并把 `$JAVA_HOME/bin` 放到 `PATH` 前部，使用 **mvnd 1.0.3**：
+将 `JAVA_HOME` 指向 JDK 25，并把 `$JAVA_HOME/bin` 放到 `PATH` 前部，使用 **mvnd 1.0.3**：
 
 ```bash
 java -version
@@ -64,12 +64,12 @@ bash .github/scripts/verify-java21.sh
 `PersistenceMigrationIT`。该测试只接受本机回环地址、数据库名为 `powerjob_upgrade_test` 的连接，
 使用升级前冻结的 DDL 初始化数据库，然后验证映射，不通过更新表结构消除错误。
 
-下载的处理器模板默认使用 Java 21 和 Spring 7，需使用 JDK 21 构建；
-仍保留请求中显式指定的旧处理器字节码目标，但这不代表旧 JVM 可以加载 Java 21 PowerJob 构件。
+下载的处理器模板默认使用 Java 25 和 Spring 7，需使用 JDK 25 构建；
+仍保留请求中显式指定的旧处理器字节码目标，但这不代表旧 JVM 可以加载 Java 25 PowerJob 构件。
 
 ## 数据库与部署兼容性
 
-| 数据库 | 保留的 JDBC 驱动 | Java 21 迁移验证 |
+| 数据库 | 保留的 JDBC 驱动 | 数据库验证 |
 |---|---|---|
 | MySQL | Connector/J 8.0.33 | MySQL 8.4：旧表结构、自增 ID、大文本和事务路由 |
 | PostgreSQL | 42.6.0 | PostgreSQL 18：旧表结构、共享 `native` 序列、文本 LOB 和事务路由 |
@@ -84,11 +84,11 @@ bash .github/scripts/verify-java21.sh
 `spring.datasource.remote.hibernate.properties.hibernate.hbm2ddl.auto=validate` 检查兼容性；
 不要依靠自动修改表结构掩盖问题。
 
-应用 Dockerfile 固定使用支持多架构的 Temurin 21 JDK 镜像。
+应用 Dockerfile 固定使用支持多架构的 Temurin 25 JDK 镜像。
 Agent 中的 `python` 命令改为 **Python 3**，Python 2 处理器必须先迁移。
-开发环境 GC 参数已改为 Java 21 统一日志格式；镜像启动和架构检查仍需在支持 Docker 的环境中执行。
+开发环境 GC 参数使用 Java 统一日志格式；镜像启动和架构检查仍需在支持 Docker 的环境中执行。
 
-Java 8 应用无法加载新的 Java 21 构件。冻结的 Java 8 JSON/Kryo 数据兼容测试，以及不同 JVM 中
+Java 8 应用无法加载新的 Java 25 构件。冻结的 Java 8 JSON/Kryo 数据兼容测试，以及不同 JVM 中
 Java 8/Java 21 双向 HTTP、AKKA、MU 请求响应测试已通过；升级后的 MU 还验证了请求超时线程的释放。
 这些检查不能替代实际 Server/Worker 拓扑和处理器的滚动升级验证。
 请保留旧构件和数据库备份，不能假设应用回滚会撤销数据或 DDL 变更。

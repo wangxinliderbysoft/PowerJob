@@ -28,7 +28,7 @@ public class GenerateContainerTemplateRequest {
      */
     private String packageName;
     /**
-     * Target Java version; defaults to 21 when omitted.
+     * Target Java version; defaults to 25 when omitted.
      */
     private Integer javaVersion;
 

@@ -60,7 +60,7 @@ public class ContainerTemplateGenerator {
                 }else if (line.contains("<name>name</name>")) {
                     buffer.append("    <name>").append(name).append("</name>");
                 }else if (line.contains("<maven.compiler.release>")) {
-                    buffer.append("        <maven.compiler.release>").append(javaVersion == null ? 21 : javaVersion)
+                    buffer.append("        <maven.compiler.release>").append(javaVersion == null ? 25 : javaVersion)
                             .append("</maven.compiler.release>");
                 } else {
                     buffer.append(line);
